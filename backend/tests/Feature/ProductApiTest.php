@@ -95,4 +95,54 @@ class ProductApiTest extends TestCase
         $response->assertStatus(200);
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
     }
+
+
+    public function test_put_product_rejects_invalid_input_with_422(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $product = Product::first();
+
+        $response = $this->putJson("/api/products/{$product->id}", [
+            'category_id' => $product->category_id,
+            'name' => 'A',
+            'price' => -100,
+            'stock' => -1,
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['name', 'price', 'stock']);
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'name' => $product->name,
+            'price' => $product->price,
+        ]);
+    }
+
+    public function test_put_product_updates_and_persists_valid_data_with_200(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $product = Product::first();
+
+        $response = $this->putJson("/api/products/{$product->id}", [
+            'category_id' => $product->category_id,
+            'name' => 'Updated Mechanical Keyboard',
+            'price' => 1999,
+            'stock' => 20,
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonFragment([
+                'name' => 'Updated Mechanical Keyboard',
+                'stock' => 20,
+            ]);
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'name' => 'Updated Mechanical Keyboard',
+            'price' => 1999,
+            'stock' => 20,
+        ]);
+    }
+
 }

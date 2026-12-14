@@ -1,36 +1,46 @@
-<?php
+﻿<?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Blueprint 2 (CHILD TABLE) — Must run AFTER `categories`
- *
- * Links every product to a valid parent category via `category_id`.
- * If a category is deleted, `cascadeOnDelete()` automatically cleans up its products.
- */
 return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
-            $table->id(); // BIGINT UNSIGNED PRIMARY KEY
+        if (!Schema::hasTable('products')) {
+            Schema::create('products', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('category_id')
+                    ->constrained()
+                    ->cascadeOnDelete();
+                $table->string('name', 120);
+                $table->decimal('price', 10, 2);
+                $table->unsignedInteger('stock')->default(0);
+                $table->timestamps();
+            });
 
-            // Foreign Key linking to Parent table 'categories'
-            $table->foreignId('category_id')
-                ->constrained()
-                ->cascadeOnDelete();
+            return;
+        }
 
-            $table->string('name', 120);
-            $table->decimal('price', 10, 2);
-            $table->unsignedInteger('stock')->default(0);
-            $table->timestamps(); // created_at & updated_at
-        });
+        if (!Schema::hasColumn('products', 'category_id')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->foreignId('category_id')
+                    ->nullable()
+                    ->constrained()
+                    ->cascadeOnDelete();
+            });
+        }
+
+        if (!Schema::hasColumn('products', 'stock')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->unsignedInteger('stock')->default(0);
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('products');
+        // Preserve existing product data.
     }
 };

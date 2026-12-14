@@ -6,20 +6,11 @@ use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/**
- * ProductController — The Head Chef for Products
- *
- * Validates incoming ingredients (request data), asks the Product Model
- * (Pantry Manager) to read/write MySQL, and returns a clean JSON "Plated Dish":
- *   - 200 OK                   (Read / Update / Delete succeeded)
- *   - 201 Created              (New row saved to MySQL)
- *   - 422 Unprocessable Entity (Automatic validation guard rejected bad input)
- */
 class ProductController extends Controller
 {
     /**
      * GET /api/products
-     * Fetch all products (with their parent category) newest-first.
+     * Fetch all products with their categories.
      */
     public function index(): JsonResponse
     {
@@ -31,13 +22,13 @@ class ProductController extends Controller
 
     /**
      * POST /api/products
-     * Validate input first (422 if invalid), then save to MySQL and return 201 Created.
+     * Create a new product.
      */
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:120',
+            'name'        => 'required|string|min:3|max:120',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
         ]);
@@ -49,7 +40,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/products/{product}
-     * Fetch a single product by ID.
+     * Fetch one product.
      */
     public function show(Product $product): JsonResponse
     {
@@ -58,15 +49,15 @@ class ProductController extends Controller
 
     /**
      * PUT/PATCH /api/products/{product}
-     * TODO (Student Challenge): Wire up an Edit form in React to call this endpoint.
+     * Update an existing product.
      */
     public function update(Request $request, Product $product): JsonResponse
     {
         $data = $request->validate([
-            'category_id' => 'sometimes|exists:categories,id',
-            'name'        => 'sometimes|string|max:120',
-            'price'       => 'sometimes|numeric|min:0',
-            'stock'       => 'sometimes|integer|min:0',
+            'category_id' => 'required|exists:categories,id',
+            'name'        => 'required|string|min:3|max:120',
+            'price'       => 'required|numeric|min:0',
+            'stock'       => 'required|integer|min:0',
         ]);
 
         $product->update($data);
@@ -76,15 +67,17 @@ class ProductController extends Controller
 
     /**
      * DELETE /api/products/{product}
-     * TODO (Student Challenge #4): Wire up a Delete button in ProductTable.jsx to call this endpoint.
+     * Delete a product.
      */
-    public function destroy(Product $product): JsonResponse
-    {
-        $product->delete();
+public function destroy(Product $product): JsonResponse
+{
+    $deletedId = $product->id;
 
-        return response()->json([
-            'message' => 'Product deleted successfully.',
-            'deleted_id' => $product->id,
-        ], 200);
-    }
+    $product->delete();
+
+    return response()->json([
+        'message' => 'Product deleted successfully.',
+        'deleted_id' => $deletedId,
+    ], 200);
+}
 }
