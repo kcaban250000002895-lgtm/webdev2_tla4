@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 # webdev2_tla4
 WEB DEVELOPMENT 2 - TLA 4 (GROUP WORK)
 
