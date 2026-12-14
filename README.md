@@ -1,80 +1,175 @@
-# webdev2_tla4
-WEB DEVELOPMENT 2 - TLA 4 (GROUP WORK)
+# TLA 4 – Full CRUD Web Application
+
+**Course:** CC013.23 – Web Applications Development 2  
+**Project:** Full CRUD using Laravel, React, and MySQL  
+**Repository:** [webdev2_tla4](https://github.com/kcaban250000002895-lgtm/webdev2_tla4)
 
 ---
 
-# webdev2-lesson2-demo
+## 1. Project Overview
 
-# CC013.23 Starter Template Repo — `webdev2-lesson2-demo`
+This project implements a three-tier web application using:
 
-**Course:** CC013.23 — Web Applications Development 2 (College of Computer Studies, UIC)  
-**Author & Creator:** Sir Joshua M. Cister ([https://github.com/jcister](https://github.com/jcister))  
-**Scope:** 3-Tier Architecture, HTTP/JSON, Laravel Migrations, Models, Seeders, Factories & Full CRUD REST APIs (`Create`, `Read`, `Update`, `Delete`)
+- **Frontend:** React 19 and Vite
+- **Backend:** Laravel 13 and PHP
+- **Database:** MySQL 8 through Laragon
+- **HTTP Client:** Axios
 
-A clean, beginner-friendly **Starter Template Repository** for students to **clone, observe, and modify**. It runs a decoupled full-stack **Product Vault** (**React + Vite `:5173`** → **Laravel REST API `:8000`** → **Laragon MySQL `:3306`**) paired with an interactive **9-Step Architecture & Full CRUD Simulator** mapping every live file in this repository to our **Restaurant Kitchen Analogy**.
+The application demonstrates the Create, Read, Update, and Delete (CRUD) operations for products.
 
-## How to Use This Template Repo (Students)
-
-1. **Clone & Run** the starter app following the Quick Start Guide below.
-2. **Observe** the working system in **Live Product Vault** and click **Architecture Simulator (9 Steps • CRUD)** in the header to trace every real file (`categories` + `products`) from MySQL to React across `GET`, `POST`, `PUT`, and `DELETE`.
-3. **Modify & Extend (Week 3 TLAs):**
-   - **TLA 3 (Individual):** [`TLA_3_Individual_Add_Supplier.docx`](./TLA_3_Individual_Add_Supplier.docx) ([Markdown](./TLA_3_Individual_Add_Supplier.md)) — Add a new `suppliers` table, `GET`/`POST` endpoints (`422` guard), and a live `SuppliersPage.jsx`.
-   - **TLA 4 (Group):** [`TLA_4_Group_Full_CRUD.docx`](./TLA_4_Group_Full_CRUD.docx) ([Markdown](./TLA_4_Group_Full_CRUD.md)) — Implement **Full CRUD (`Create`, `Read`, `Update`, `Delete`)** in Laravel + React + MySQL with your existing group and clean Git hygiene.
-
----
-
-## 3-Tier Architecture Flow
+### Application Architecture
 
 ```text
-┌──────────────────────────────┐        HTTP / JSON         ┌──────────────────────────────┐        Eloquent SQL        ┌──────────────────────────────┐
-│  Tier 1: React + Vite SPA    │  ───────────────────────►  │   Tier 2: Laravel REST API   │  ───────────────────────►  │    Tier 3: Laragon MySQL     │
-│  http://127.0.0.1:5173       │  ◄───────────────────────  │   http://127.0.0.1:8000/api  │  ◄───────────────────────  │   127.0.0.1:3306 (webdev2_app)│
-│  (The Dining Room)           │   200 / 201 / 422 JSON     │   (The Kitchen)              │        Database Rows       │   (The Pantry / Vault)       │
-└──────────────────────────────┘                            └──────────────────────────────┘                            └──────────────────────────────┘
+React Frontend (Port 5173)
+        |
+        | HTTP Requests / JSON
+        v
+Laravel REST API (Port 8000)
+        |
+        | Eloquent ORM / SQL
+        v
+MySQL Database (Port 3306)
+        |
+        v
+webdev2_app
+```
+
+React communicates with Laravel through HTTP requests. Laravel handles validation, database operations, and JSON responses. React does not connect directly to MySQL.
+
+---
+
+## 2. Requirements
+
+Install the following software before running the project:
+
+| Software | Requirement |
+|---|---|
+| Git | For cloning the repository |
+| Laragon | MySQL database server |
+| PHP | 8.3 or higher, compatible with Composer dependencies |
+| Composer | PHP dependency manager |
+| Node.js and npm | For React and Vite |
+| MySQL Workbench (optional) | For viewing database records |
+| VS Code (recommended) | Code editor |
+
+Verify your installations:
+
+```powershell
+git --version
+php -v
+composer --version
+node -v
+npm -v
+```
+
+Make sure PHP has the `pdo_mysql` extension enabled.
+
+---
+
+## 3. Clone the Repository
+
+Open PowerShell or the VS Code terminal.
+
+Navigate to the folder where you want to store the project:
+
+```powershell
+cd G:\Projects
+```
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/kcaban250000002895-lgtm/webdev2_tla4.git
+```
+
+Enter the project folder:
+
+```powershell
+cd webdev2_tla4
+```
+
+The project structure is:
+
+```text
+webdev2_tla4/
+│
+├── backend/
+│   ├── app/
+│   ├── database/
+│   ├── routes/
+│   ├── tests/
+│   ├── composer.json
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── README.md
+└── TLA_4_Group_Full_CRUD.md
 ```
 
 ---
 
-## The Restaurant Kitchen Analogy (API-Only MVC)
+## 4. Start Laragon and MySQL
 
-| Folder / File                      | Technical Role                            | Restaurant Kitchen Analogy                                                                             |
-| ---------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `frontend/`                        | React + Vite SPA (`:5173`)                | **The Dining Room** — Guests browse & submit orders here; it _never_ talks to MySQL directly.          |
-| `frontend/src/api/axiosClient.js`  | Centralized Axios HTTP Client             | **The Waiter** — Carries order tickets (HTTP requests) to `:8000/api` and brings back JSON dishes.     |
-| `backend/routes/api.php`           | API Route Definitions                     | **The Receptionist / Switchboard** — Routes incoming URLs to the right controller method.              |
-| `backend/app/Http/Controllers/`    | `CategoryController`, `ProductController` | **The Head Chef** — Validates incoming ingredients (`422` on bad input) and orchestrates logic.        |
-| `backend/app/Models/`              | `Category`, `Product` (Eloquent ORM)      | **The Pantry Manager** — Safely translates PHP calls into parameterized SQL queries.                   |
-| `backend/database/migrations/`     | Version-controlled schema blueprints      | **Kitchen Blueprints** — Builds `categories` (Parent) first, then `products` (Child) with Foreign Key. |
-| `backend/database/seeders/`        | `DatabaseSeeder.php`                      | **Move-In Essentials** — Fixed required parent rows (`Peripherals`, `Audio`, `Monitors`).              |
-| `backend/database/factories/`      | `ProductFactory.php`                      | **Staging Furniture** — Generates 25 realistic fake products in bulk for testing & demos.              |
-| MySQL (`webdev2_app`)              | Laragon MySQL Server (`:3306`)            | **The Pantry / Vault** — Persistent relational storage that survives browser refreshes (`F5`).         |
-| `backend/.env`                     | Local environment secrets                 | **Private House Keys** — Never push to GitHub (`.gitignore` blocks it; share `.env.example` instead).  |
-| `backend/storage/logs/laravel.log` | Application error log                     | **Airplane Flight Black Box** — First file to open whenever a `500 Server Error` happens.              |
+1. Open Laragon.
+2. Click **Start All**.
+3. Confirm that MySQL is running.
+4. Open MySQL Workbench or another MySQL management tool.
+
+Create a database named:
+
+```sql
+CREATE DATABASE webdev2_app;
+```
+
+Use the following local database configuration:
+
+| Setting | Value |
+|---|---|
+| Host | 127.0.0.1 |
+| Port | 3306 |
+| Database | webdev2_app |
+| Username | root |
+| Password | Leave blank if using the default Laragon configuration |
+
+**Important:** Use your own local MySQL credentials if they are different. Do not modify or delete unrelated databases.
 
 ---
 
-## Quick Start Guide (Laragon + VS Code + MySQL Workbench)
+## 5. Configure the Laravel Backend
 
-### 1. Start Laragon & Create the Database Schema
+Open a new terminal in the project root.
 
-1. Open **Laragon** and click **Start All** (confirm MySQL is running on port `3306`).
-2. Open **MySQL Workbench**, connect to your `Laragon Local` instance, and create the database schema if it does not exist yet:
-   ```sql
-   CREATE DATABASE IF NOT EXISTS webdev2_app;
-   ```
+Enter the backend folder:
 
-### 2. Backend Setup (Terminal 1 — `/backend`)
-
-```bash
+```powershell
 cd backend
-composer install
-cp .env.example .env
-php artisan key:generate
 ```
 
-Verify `.env` uses Laragon MySQL:
+### Install PHP dependencies
+
+```powershell
+composer install
+```
+
+### Create the environment file
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `backend/.env` and verify the following settings:
 
 ```env
+APP_NAME="WebDev2 API"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -83,88 +178,300 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Verify the connection, run migrations + seeders, check routes, and start Laravel:
+If your MySQL password is different, update `DB_PASSWORD`.
 
-```bash
-php artisan db:show
-php artisan migrate:fresh --seed
-php artisan route:list --path=api
-php artisan serve
+### Generate the application key
+
+```powershell
+php artisan key:generate
 ```
 
-Laravel API is now live at `http://127.0.0.1:8000`.
+### Run database migrations and seeders
 
-### 3. Frontend Setup (Terminal 2 — `/frontend`)
+For a **new, empty `webdev2_app` database**:
 
-```bash
+```powershell
+php artisan migrate --seed
+```
+
+This creates the required database tables and inserts the initial categories and sample products.
+
+**Important:** Only run this initial setup against a fresh local database. If you already have project data, do not reset or recreate the database. Never run `migrate:fresh`, `migrate:refresh`, or commands that drop existing tables just to get the project running.
+
+### Verify the API routes
+
+```powershell
+php artisan route:list --path=api
+```
+
+### Run backend tests
+
+```powershell
+php artisan test
+```
+
+### Start the Laravel API server
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Keep this terminal open.
+
+The backend should be available at:
+
+**http://127.0.0.1:8000**
+
+---
+
+## 6. Configure and Run the React Frontend
+
+Open a **second terminal** in VS Code.
+
+From the project root, enter:
+
+```powershell
 cd frontend
+```
+
+Install the frontend dependencies:
+
+```powershell
 npm install
-cp .env.example .env
+```
+
+If installation fails because of a missing machine-specific `google-antigravity` local file dependency in `package.json`, remove that unused dependency from the frontend package manifest and regenerate the lockfile before installing. Do not commit a dependency that points to a file on only one developer's computer.
+
+Start the React development server:
+
+```powershell
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173` in Chrome with **DevTools → Network → Fetch/XHR** open.
+The frontend should be available at:
+
+**http://127.0.0.1:5173**
+
+Keep this terminal open too.
 
 ---
 
-## Quick Recovery Tips (During Class or Labs)
+## 7. Open and Test the Application
 
-- **CORS Error in Browser Console:** Confirm `php artisan serve` is running on `http://127.0.0.1:8000` (not `localhost:8000`) and matches `frontend/src/api/axiosClient.js` and `frontend/.env`.
-- **MySQL Connection Refused (`2002`):** Click **Start All** in Laragon and re-run `php artisan db:show`.
-- **Empty Product List:** Re-run `php artisan migrate:fresh --seed` inside `/backend` to reset the 3 categories and 25 products cleanly in ~2 seconds.
+Once both servers are running, open:
+
+**http://127.0.0.1:5173**
+
+The application includes:
+
+- Live Product Vault
+- Product creation form
+- Product listing
+- LifecycleTracer for HTTP request and response monitoring
+- Architecture Simulator
+
+The React frontend communicates with the Laravel API at:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+The API base URL can be overridden using `VITE_API_BASE_URL`.
+
+### CRUD API Endpoints
+
+| Method | Endpoint | Description | Expected Response |
+|---|---|---|---|
+| GET | `/api/products` | Retrieve all products | 200 OK |
+| POST | `/api/products` | Create a product | 201 Created |
+| PUT | `/api/products/{id}` | Update a product | 200 OK / 422 |
+| DELETE | `/api/products/{id}` | Delete a product | 200 OK |
+| GET | `/api/categories` | Retrieve categories | 200 OK |
+
+### Product Validation Rules
+
+| Field | Validation |
+|---|---|
+| category_id | Required and must exist in categories |
+| name | Required, string, 3–120 characters |
+| price | Required, numeric, minimum 0 |
+| stock | Required, integer, minimum 0 |
+
+Invalid input should return:
+
+```text
+422 Unprocessable Entity
+```
 
 ---
 
-## Guided "Test Your Understanding" Student Lab Challenges
+## 8. Verify Database Changes
 
-### Challenge 1 — Migration & Seeder (Move-In Essentials)
+Open MySQL Workbench and connect to your local MySQL server.
 
-1. Open `backend/database/seeders/DatabaseSeeder.php`.
-2. Add a 4th parent category `'Accessories'` to `Category::insert([...])`.
-3. Run `php artisan migrate:fresh --seed` in `/backend`.
-4. Verify `'Accessories'` appears in **MySQL Workbench** (`SELECT * FROM categories;`) AND automatically populates inside the React **Category dropdown** and **Filter pill bar**.
+Select the database:
 
-### Challenge 2 — Schema Evolution (Migrations & Rollback)
+```sql
+USE webdev2_app;
+```
 
-1. Create a new migration to add a nullable `description` column to `products`:
-   ```bash
-   php artisan make:migration add_description_to_products_table --table=products
-   ```
-2. Add `$table->text('description')->nullable()->after('name');` in `up()`, and `$table->dropColumn('description');` in `down()`.
-3. Update `protected $fillable` in `backend/app/Models/Product.php` to include `'description'`.
-4. Run `php artisan migrate`, verify the new column in MySQL Workbench, then test `php artisan migrate:rollback --step=1` and `php artisan migrate` again.
+View the categories:
 
-### Challenge 3 — Validation Guard & `422 Unprocessable Entity`
+```sql
+SELECT * FROM categories;
+```
 
-1. Open `backend/app/Http/Controllers/ProductController.php`.
-2. Update the `name` validation rule in `store()` to require at least 3 characters:
-   ```php
-   'name' => 'required|string|min:3|max:120',
-   ```
-3. In the React UI, submit a 2-letter product name (e.g., `"TV"`).
-4. Inspect both the red **`422 Unprocessable Entity`** alert beneath the form and the **`LifecycleTracer`** Raw JSON viewer to confirm Laravel blocked the request before touching MySQL.
+View the products:
 
-### Challenge 4 — Full CRUD Extension (`DELETE /api/products/{id}`)
+```sql
+SELECT * FROM products;
+```
 
-1. Notice `ProductController@destroy` is already wired to `DELETE /api/products/{product}` in `backend/routes/api.php`.
-2. Add a **Delete** button column inside `frontend/src/components/ProductTable.jsx` that calls:
-   ```js
-   await axiosClient.delete(`/products/${product.id}`);
-   ```
-3. Remove the deleted product from React state and verify it also disappears permanently in MySQL Workbench after pressing **F5**.
+View products together with their category names:
+
+```sql
+SELECT
+    products.id,
+    products.name,
+    products.price,
+    products.stock,
+    categories.name AS category
+FROM products
+LEFT JOIN categories
+    ON products.category_id = categories.id;
+```
+
+After creating, updating, or deleting a product, execute the query again to verify that the changes were saved in MySQL.
 
 ---
 
-## Author Attribution, Disclosure & IT / IP Etiquette Notice
+## 9. Git Workflow for Group Members
 
-- **Created By:** **Sir Joshua M. Cister** — [https://github.com/jcister](https://github.com/jcister)
-- **Unofficial Learning Platform Disclosure:** This web application, starter template repository, and accompanying Week 3 TLA worksheets are **independent supplemental learning materials created by Sir Joshua M. Cister** to support student learning in CC013.23. They are **not an official workbook, textbook, or institutional publication** of the College of Computer Studies (CCS).
-- **Intellectual Property (IP) & Attribution:** Intended strictly for educational, non-commercial classroom use. When cloning, forking, or adapting this template repository, retain attribution to the original author ([`github.com/jcister`](https://github.com/jcister)). All third-party frameworks, libraries, and trademarks (Laravel, React, Vite, Axios, MySQL, Laragon) remain the property of their respective owners under their open-source licenses.
-- **IT Etiquette, Online Conduct & Data Privacy:**
-  - **Git & Security Hygiene:** Never push `.env` files, database passwords, API tokens, or real personal data (PII) to public repositories.
-  - **Academic Integrity:** Observe the sample system to learn the pattern, then write, test, and understand your own modifications; properly credit teammates and external references.
-  - **Respectful Collaboration:** Use clear, constructive commit messages and follow ethical computing and online etiquette standards in all shared repositories and group submissions.
-=======
-# webdev2_tla4
-WEB DEVELOPMENT 2 - TLA 4 (GROUP WORK)
->>>>>>> origin/main
+Before modifying files, synchronize your local repository:
+
+```powershell
+git pull origin main
+```
+
+Create a separate branch for your assigned task:
+
+```powershell
+git checkout -b feature/your-task
+```
+
+After making changes:
+
+```powershell
+git status
+git add .
+git commit -m "Describe your changes"
+git push -u origin feature/your-task
+```
+
+Coordinate with the group before merging changes into `main`.
+
+### Git Hygiene
+
+Never commit the following:
+
+- `.env`
+- `vendor/`
+- `node_modules/`
+- Database passwords
+- API secrets
+- Personal information
+
+Check that sensitive and generated files are not tracked:
+
+```powershell
+git ls-files backend/.env backend/vendor frontend/node_modules
+```
+
+The command should return no tracked files.
+
+---
+
+## 10. Common Problems and Solutions
+
+### A. MySQL Connection Error
+
+Check that:
+
+- Laragon is running.
+- MySQL is started.
+- The database `webdev2_app` exists.
+- The credentials in `backend/.env` are correct.
+- PHP's `pdo_mysql` extension is enabled.
+
+After changing `.env`, run:
+
+```powershell
+php artisan config:clear
+```
+
+### B. Frontend Cannot Connect to Laravel
+
+Confirm that the backend server is running at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Also check that the frontend uses:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+### C. Composer Dependencies Are Missing
+
+Run inside `backend`:
+
+```powershell
+composer install
+```
+
+### D. Frontend Dependencies Are Missing
+
+Run inside `frontend`:
+
+```powershell
+npm install
+```
+
+If the machine-specific dependency issue described in Section 6 appears, correct the package manifest first.
+
+### E. Configuration Changes Are Not Applied
+
+Run inside `backend`:
+
+```powershell
+php artisan optimize:clear
+```
+
+---
+
+## 11. Important Notes
+
+- Each group member should use their own local `.env` file.
+- Do not upload database passwords or other private credentials.
+- Do not run destructive migration commands against databases containing existing work.
+- Verify Create, Update, and Delete operations after refreshing the page.
+- Confirm that database changes persist in MySQL.
+- Retain the original author's attribution and follow the educational, non-commercial use notice included in the starter application.
+
+---
+
+## 12. Credits and Attribution
+
+This project is based on the CC013.23 Full-Stack Template Repository created by **Sir Joshua M. Cister**.
+
+Original repository:  
+https://github.com/jcister/cc013-23-fullstack-template
+
+The template and accompanying learning materials are independent supplemental learning resources for classroom instruction. Please retain the original author's attribution and respect the original educational-use notice.
+
+---
+
+**TLA 4 – Full CRUD Web Application**  
+CC013.23 – Web Applications Development 2
