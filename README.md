@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+
+# webdev2_tla4
+WEB DEVELOPMENT 2 - TLA 4 (GROUP WORK)
+
+---
+
+# webdev2-lesson2-demo
 
 # CC013.23 Starter Template Repo — `webdev2-lesson2-demo`
 
@@ -158,3 +166,7 @@ Open `http://127.0.0.1:5173` in Chrome with **DevTools → Network → Fetch/XHR
   - **Git & Security Hygiene:** Never push `.env` files, database passwords, API tokens, or real personal data (PII) to public repositories.
   - **Academic Integrity:** Observe the sample system to learn the pattern, then write, test, and understand your own modifications; properly credit teammates and external references.
   - **Respectful Collaboration:** Use clear, constructive commit messages and follow ethical computing and online etiquette standards in all shared repositories and group submissions.
+=======
+# webdev2_tla4
+WEB DEVELOPMENT 2 - TLA 4 (GROUP WORK)
+>>>>>>> origin/main
