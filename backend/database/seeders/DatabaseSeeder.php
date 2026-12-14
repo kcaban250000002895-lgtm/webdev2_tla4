@@ -4,10 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Supplier;
 use Illuminate\Database\Seeder;
 
 /**
- * DatabaseSeeder — Populates MySQL (`webdev2_app`) with Move-In Essentials + Staging Furniture
+ * DatabaseSeeder — Populates MySQL (`webdev2_app`) with Products and Suppliers
  *
  * Run via: php artisan migrate:fresh --seed
  */
@@ -24,5 +25,8 @@ class DatabaseSeeder extends Seeder
 
         // 2. Bulk Staging Furniture (25 realistic fake products)
         Product::factory()->count(25)->create();
+
+        // 3. Supplier directory rows
+        Supplier::factory()->count(10)->create();
     }
 }

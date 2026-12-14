@@ -4,6 +4,7 @@ import FeatureFlowGuide from './components/FeatureFlowGuide';
 import LifecycleTracer from './components/LifecycleTracer';
 import ProductForm from './components/ProductForm';
 import ProductTable from './components/ProductTable';
+import SuppliersPage from './components/SuppliersPage';
 
 /**
  * Tier 1: The Dining Room (React SPA on Port :5173)
@@ -107,6 +108,15 @@ function handleProductDeleted(deletedId) {
             <button
               type="button"
               role="tab"
+              aria-selected={activeView === 'suppliers'}
+              className={`switch-btn ${activeView === 'suppliers' ? 'switch-active' : ''}`}
+              onClick={() => setActiveView('suppliers')}
+            >
+              Suppliers Directory
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeView === 'flow'}
               className={`switch-btn ${activeView === 'flow' ? 'switch-active' : ''}`}
               onClick={() => setActiveView('flow')}
@@ -170,6 +180,11 @@ function handleProductDeleted(deletedId) {
       <main className="main-container">
         {activeView === 'flow' ? (
           <FeatureFlowGuide onOpenLiveVault={() => setActiveView('demo')} />
+        ) : activeView === 'suppliers' ? (
+          <div className="vault-stack">
+            <LifecycleTracer trace={lastTrace} />
+            <SuppliersPage />
+          </div>
         ) : (
           <div className="vault-stack">
             <LifecycleTracer trace={lastTrace} />
