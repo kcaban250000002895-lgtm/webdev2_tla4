@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "axios": "^1.8.4",
-    "google-antigravity": "file:../../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

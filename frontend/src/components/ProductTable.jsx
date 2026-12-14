@@ -174,9 +174,7 @@ export default function ProductTable({
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="table-state">
-          No products found. Run{' '}
-          <code>php artisan migrate:fresh --seed</code> in{' '}
-          <code>/backend</code> to populate staging products.
+          No products found. Add a new product using the form or check your database connection.
         </div>
       ) : (
         <div className="table-wrap">
